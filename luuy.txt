@@ -1,0 +1,6 @@
+
+Lưu ý quan trọng khi dùng trên máy công ty & đẩy lên GitHub
+
+• Phải có file gốc trước: Lệnh HardLink yêu cầu file AGENTS.md phải tồn tại sẵn trước khi chạy lệnh. Bạn nhớ tạo file AGENTS.md trước rồi mới chạy cụm lệnh trên.
+• Cách Git lưu Junction: Git trên Windows coi Junction giống như các thư mục thật chứa bản sao của file, chứ không lưu dưới dạng symlink mỏng. Khi bạn sửa file trong .agents\skills, các thư mục kia trên máy bạn vẫn cập nhật tức thì; khi push lên GitHub, Git sẽ đẩy toàn bộ nội dung lên bình thường nên các AI trên GitHub hay máy khác vẫn đọc đầy đủ.
+• Nếu máy công ty chặn cả Junction/HardLink (hiếm gặp): Bạn chỉ cần tạo một file script sync-skills.ps1 chạy lệnh Copy-Item -Recurse -Force ".agents\skills\*" ".claude\skills\" mỗi khi sửa skill là xong.

@@ -1,0 +1,15 @@
+---
+name: handoff
+description: Tóm tắt tiến độ công việc, cập nhật tri thức vào wiki và tạo biên bản bàn giao cho AI agent tiếp theo. Sử dụng khi kết thúc phiên làm việc hoặc khi người dùng yêu cầu bàn giao.
+---
+
+# Quy trình bàn giao (Handoff)
+
+Khi được kích hoạt, hãy thực hiện đúng 3 bước sau:
+1. Lưu mọi dữ liệu thô hoặc kết quả trung gian vừa tạo vào thư mục `raw/` (đặt tên file theo định dạng `YYYY-MM-DD-ten-file`).
+2. Cập nhật các quy ước kỹ thuật hoặc kiến thức mới rút ra vào các file tương ứng trong `wiki/`.
+3. Tạo một file mới tại `wiki/log/YYYY-MM-DD-HHMM-handoff.md` gồm 4 mục ngắn gọn:
+   - **Agent thực hiện:** (Tên công cụ đang chạy, ví dụ: Claude Code, Cursor, Gemini CLI...)
+   - **Đã hoàn thành:** Liệt kê các thay đổi chính và đường dẫn file liên quan.
+   - **Dữ liệu mới trong `raw/`:** Tên file vừa thêm (nếu có).
+   - **Việc cần làm tiếp theo:** Các bước cụ thể để AI tiếp theo làm nối tiếp ngay.

@@ -1,0 +1,12 @@
+# Quy tắc làm việc & Trao đổi đa Agent
+
+## 1. Cấu trúc kho dữ liệu chung
+- `raw/`: Chỉ đọc dữ liệu thô, tài liệu nguồn, output từ công cụ khác. Không tự ý xóa file gốc trong `raw/` trừ khi có lệnh.
+- `wiki/`: Kho tri thức và trạng thái dự án. Luôn kiểm tra thư mục này trước khi bắt đầu tác vụ mới.
+- `wiki/log/`: Nơi ghi nhật ký bàn giao giữa các AI agent.
+- `.agents/skills/`: Chứa toàn bộ hướng dẫn kỹ năng (`SKILL.md`).
+
+## 2. Quy trình bắt buộc khi làm việc
+1. **Khi bắt đầu phiên:** Đọc file mới nhất trong `wiki/log/` để nắm ngữ cảnh và việc AI trước đó đang làm dở.
+2. **Khi thực hiện tác vụ:** Tìm skill phù hợp trong `.agents/skills/` và tuân thủ hướng dẫn trong `SKILL.md`.
+3. **Khi kết thúc hoặc chuyển giao:** Chạy skill `handoff` để tóm tắt việc đã làm, file đã sửa và bước tiếp theo vào `wiki/log/`.
